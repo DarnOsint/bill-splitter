@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill Splitter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧾 Bill Splitter</h1>
+            <p class="subtitle">Split bills fairly among friends</p>
+        </header>
+
+        <section class="section">
+            <h2>People</h2>
+            <div class="input-row">
+                <input type="text" id="person-name" placeholder="Enter name" maxlength="30">
+                <button class="btn btn-primary" id="add-person-btn">+ Add</button>
+            </div>
+            <div id="people-list" class="tags-list"></div>
+        </section>
+
+        <section class="section">
+            <h2>Items</h2>
+            <div class="input-row">
+                <input type="text" id="item-name" placeholder="Item name" maxlength="40">
+                <input type="number" id="item-price" placeholder="Price" step="0.01" min="0.01">
+                <button class="btn btn-primary" id="add-item-btn">+ Add</button>
+            </div>
+            <div id="items-list" class="items-list"></div>
+        </section>
+
+        <section class="section">
+            <h2>Tip</h2>
+            <div class="tip-row">
+                <button class="tip-btn" data-tip="0">0%</button>
+                <button class="tip-btn" data-tip="10">10%</button>
+                <button class="tip-btn active" data-tip="15">15%</button>
+                <button class="tip-btn" data-tip="20">20%</button>
+                <button class="tip-btn" data-tip="25">25%</button>
+                <input type="number" id="custom-tip" placeholder="Custom %" min="0" max="100">
+            </div>
+        </section>
+
+        <section class="section results-section">
+            <h2>Summary</h2>
+            <div class="summary-row">
+                <span>Subtotal:</span><span id="subtotal">$0.00</span>
+            </div>
+            <div class="summary-row">
+                <span>Tip (<span id="tip-pct">15</span>%):</span><span id="tip-amount">$0.00</span>
+            </div>
+            <div class="summary-row total-row">
+                <span>Total:</span><span id="total">$0.00</span>
+            </div>
+            <h3 style="margin-top:20px">Each Person Owes</h3>
+            <div id="results"></div>
+        </section>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
